@@ -1,0 +1,48 @@
+name: Build Checklist APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Validate JavaScript
+        run: npm run validate
+
+      - name: Add Android project
+        run: npx cap add android
+
+      - name: Generate Android icons
+        run: npx @capacitor/assets generate --android || true
+
+      - name: Sync Android
+        run: npx cap sync android
+
+      - name: Build debug APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Checklist-Inteligente-APK
+          path: android/app/build/outputs/apk/debug/*.apk

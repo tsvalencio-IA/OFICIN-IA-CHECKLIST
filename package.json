@@ -1,0 +1,20 @@
+{
+  "name": "oficin-ia-checklist-standalone",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Checklist inteligente OFICIN-IA em repositório separado, integrado ao mesmo Firebase do SaaS.",
+  "scripts": {
+    "validate": "node --check js/checklist.js",
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "build:apk": "npm run validate && npx cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/assets": "^3.0.5"
+  }
+}

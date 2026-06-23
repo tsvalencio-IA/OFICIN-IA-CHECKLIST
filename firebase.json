@@ -1,0 +1,17 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "android/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/",
+        "destination": "/checklist.html"
+      }
+    ]
+  }
+}

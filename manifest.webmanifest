@@ -1,0 +1,26 @@
+{
+  "name": "Checklist Inteligente OFICIN-IA",
+  "short_name": "Checklist",
+  "id": "/",
+  "start_url": "/checklist.html?app=oficinia-checklist-standalone",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "description": "Checklist técnico, entrega e conferência integrado ao SaaS OFICIN-IA pelo mesmo Firebase.",
+  "icons": [
+    {
+      "src": "assets/icons/checklist-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/checklist-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
